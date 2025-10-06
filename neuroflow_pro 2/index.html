@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>NeuroFlow Pro</title>
+    <meta name="theme-color" content="#0c1027" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="app-header" aria-live="polite">
+        <h1 class="app-title">NeuroFlow Pro</h1>
+        <p class="app-subtitle">Real-time smooth focus audio</p>
+      </header>
+
+      <main class="view-container" role="presentation">
+        <section id="tab-live" class="tab-panel active" aria-labelledby="tab-button-live">
+          <div class="card live-status">
+            <div class="status-row">
+              <span class="status-indicator" id="live-status-indicator" aria-hidden="true"></span>
+              <p id="live-status-text">Mic ready</p>
+            </div>
+            <div class="control-row">
+              <button id="start-stop-btn" class="primary-btn" type="button">Start Live</button>
+              <button id="bypass-btn" class="ghost-btn" type="button" aria-pressed="false">Bypass Off</button>
+            </div>
+          </div>
+
+          <div class="card profiles" aria-label="Live profiles">
+            <h2 class="card-title">Quick Profiles</h2>
+            <div class="profile-grid" id="profile-grid" role="group" aria-label="Preset profiles"></div>
+          </div>
+
+          <div class="card meters">
+            <h2 class="card-title">Live Meters</h2>
+            <div class="meter-grid">
+              <div class="meter" aria-live="off">
+                <div class="meter-header">
+                  <span class="meter-label">Input</span>
+                  <span class="meter-value" id="meter-in-value">-∞ dB</span>
+                </div>
+                <div class="meter-bar">
+                  <div class="meter-fill" id="meter-in-bar"></div>
+                </div>
+              </div>
+              <div class="meter" aria-live="off">
+                <div class="meter-header">
+                  <span class="meter-label">Output</span>
+                  <span class="meter-value" id="meter-out-value">-∞ dB</span>
+                </div>
+                <div class="meter-bar">
+                  <div class="meter-fill" id="meter-out-bar"></div>
+                </div>
+              </div>
+              <div class="meter" aria-live="off">
+                <div class="meter-header">
+                  <span class="meter-label">Gain Reduction</span>
+                  <span class="meter-value" id="meter-gr-value">0 dB</span>
+                </div>
+                <div class="meter-bar">
+                  <div class="meter-fill meter-fill-accent" id="meter-gr-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-ab" class="tab-panel" aria-labelledby="tab-button-ab">
+          <div class="card">
+            <h2 class="card-title">A/B Player</h2>
+            <p class="card-description">Upload an audio file to compare Before vs After processing.</p>
+            <label for="file-input" class="file-label">Choose Audio File</label>
+            <input type="file" id="file-input" accept="audio/*" />
+            <p id="file-status" class="file-status" aria-live="polite">No file loaded</p>
+            <div class="ab-controls">
+              <button id="play-dry" class="secondary-btn" type="button">Play Before</button>
+              <button id="play-wet" class="primary-btn" type="button">Play After</button>
+              <button id="stop-playback" class="ghost-btn" type="button">Stop</button>
+            </div>
+          </div>
+
+          <div class="card meters">
+            <h2 class="card-title">Playback Meters</h2>
+            <div class="meter-grid">
+              <div class="meter">
+                <div class="meter-header">
+                  <span class="meter-label">Before</span>
+                  <span class="meter-value" id="meter-dry-value">-∞ dB</span>
+                </div>
+                <div class="meter-bar">
+                  <div class="meter-fill" id="meter-dry-bar"></div>
+                </div>
+              </div>
+              <div class="meter">
+                <div class="meter-header">
+                  <span class="meter-label">After</span>
+                  <span class="meter-value" id="meter-wet-value">-∞ dB</span>
+                </div>
+                <div class="meter-bar">
+                  <div class="meter-fill" id="meter-wet-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-settings" class="tab-panel" aria-labelledby="tab-button-settings">
+          <div class="card">
+            <h2 class="card-title">Tone Settings</h2>
+            <form id="settings-form" class="slider-stack"></form>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Primary">
+        <button class="nav-button active" data-tab="live" id="tab-button-live" aria-controls="tab-live" aria-selected="true" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false" role="presentation"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 2a5 5 0 0 0-5 5h2a3 3 0 0 1 6 0h2a5 5 0 0 0-5-5zm-4 7a4 4 0 0 0 8 0h-2a2 2 0 0 1-4 0H8z"/></svg>
+          </span>
+          <span class="nav-label">Live</span>
+        </button>
+        <button class="nav-button" data-tab="ab" id="tab-button-ab" aria-controls="tab-ab" aria-selected="false" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false" role="presentation"><path d="M6 5v14l12-7L6 5zm2 3.3L14.2 12 8 15.7V8.3z"/></svg>
+          </span>
+          <span class="nav-label">A/B</span>
+        </button>
+        <button class="nav-button" data-tab="settings" id="tab-button-settings" aria-controls="tab-settings" aria-selected="false" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false" role="presentation"><path d="M19.4 12.9c.04-.3.06-.6.06-.9s-.02-.6-.06-.9l2.1-1.6a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.6-.22l-2.5 1a7.1 7.1 0 0 0-1.6-.9l-.38-2.6A.5.5 0 0 0 14.04 3h-4.1a.5.5 0 0 0-.5.42l-.38 2.6c-.58.22-1.12.52-1.6.9l-2.5-1a.5.5 0 0 0-.6.22l-2 3.46a.5.5 0 0 0 .12.64l2.1 1.6c-.04.3-.06.6-.06.9s.02.6.06.9l-2.1 1.6a.5.5 0 0 0-.12.64l2 3.46a.5.5 0 0 0 .6.22l2.5-1c.48.38 1.02.68 1.6.9l.38 2.6a.5.5 0 0 0 .5.42h4.1a.5.5 0 0 0 .5-.42l.38-2.6c.58-.22 1.12-.52 1.6-.9l2.5 1a.5.5 0 0 0 .6-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.1-1.6zM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5z"/></svg>
+          </span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <button id="install-btn" class="install-btn hidden" type="button">Install NeuroFlow Pro</button>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
